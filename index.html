@@ -470,22 +470,17 @@
     }
 
 
-    /* ===== WEEK 5: 12 column grid ===== */
-
-    /* The grid has 12 equal columns */
     .grid-12 {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
       gap: 24px;
     }
 
-    /* Each class says how many of the 12 columns a box takes */
     .col-3  { grid-column: span 3; }
     .col-4  { grid-column: span 4; }
     .col-6  { grid-column: span 6; }
     .col-8  { grid-column: span 8; }
 
-    /* Simple box style (same colors as the rest of the page) */
     .box {
       padding: 28px;
       background-color: var(--white);
@@ -518,7 +513,6 @@
       text-align: center;
     }
 
-    /* Tablet: boxes get wider */
     @media (max-width: 900px) {
       .col-3 { grid-column: span 6; }
       .col-4,
@@ -526,7 +520,6 @@
       .col-8 { grid-column: span 12; }
     }
 
-    /* Phone: every box takes the full width */
     @media (max-width: 560px) {
       .col-3 { grid-column: span 12; }
     }
@@ -658,7 +651,6 @@
       </div>
     </section>
 
-    <!-- WEEK 5: 12 column grid section -->
     <section class="section" id="why-sajilo">
       <div class="section-head">
         <h2>Why Sajilo Gift</h2>
@@ -666,7 +658,6 @@
 
       <div class="grid-12">
 
-        <!-- Row 1: 8 columns + 4 columns = 12 -->
         <div class="box col-8">
           <h3>Our story</h3>
           <p>Choosing a gift should not be stressful. Sajilo Gift was made to keep it simple. You pick what the person loves, we pack it with care, and it reaches them on the day that matters.</p>
@@ -676,29 +667,23 @@
           <p>We deliver across Kathmandu Valley on the day you choose.</p>
         </div>
 
-        <!-- Row 2: 3 + 3 + 3 + 3 = 12 -->
         <div class="box box-center col-3">
-          <span class="icon">🎁</span>
           <h3>Hand-picked</h3>
           <p>Every item is chosen with care.</p>
         </div>
         <div class="box box-center col-3">
-          <span class="icon">💰</span>
           <h3>Your budget</h3>
           <p>Gift boxes for every price.</p>
         </div>
         <div class="box box-center col-3">
-          <span class="icon">💌</span>
           <h3>Personal note</h3>
           <p>Add your own message to the box.</p>
         </div>
         <div class="box box-center col-3">
-          <span class="icon">🚚</span>
           <h3>On time</h3>
           <p>Delivered on the day you pick.</p>
         </div>
 
-        <!-- Row 3: 6 columns + 6 columns = 12 -->
         <div class="box col-6">
           <h3>Gift tip</h3>
           <p>Not sure what to choose? Start with the occasion, then set a budget. The rest becomes much easier.</p>
