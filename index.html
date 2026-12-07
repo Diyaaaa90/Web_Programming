@@ -9,701 +9,219 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
   <style>
     :root {
-      --pink-deep: #ad5570;   
-      --pink-dark: #94435c;   
-      --pink: #f5c9d6;        
-      --pink-soft: #fbe3ea;   
-      --marigold: #f2a93b;   
-      --cream: #fff8f6;      
-      --sand: #fbe9e7;       
-      --text: #3a2229;
-      --text-soft: #7a5a62;
-      --white: #ffffff;
+      --bs-body-font-family: 'Poppins', Arial, sans-serif;
+      --bs-body-bg: #fff8f6;
+      --bs-body-color: #3a2229;
 
-      --font-heading: 'Playfair Display', Georgia, serif;
-      --font-body: 'Poppins', Arial, sans-serif;
+      --bs-primary: #ad5570;
+      --bs-primary-rgb: 173, 85, 112;
+      --bs-primary-bg-subtle: #fad2e1;
+      --bs-warning: #f2a93b;
+      --bs-warning-rgb: 242, 169, 59;
+      --bs-warning-bg-subtle: #ffeccc;
+      --bs-danger-bg-subtle: #fde2e4;
+      --bs-secondary-rgb: 122, 90, 98;
+      --bs-light-rgb: 251, 233, 231;
+      --bs-dark-rgb: 58, 34, 41;
 
-      --radius: 16px;
-      --shadow: 0 6px 18px rgba(46, 26, 20, 0.1);
-      --shadow-big: 0 16px 32px rgba(46, 26, 20, 0.18);
+      --bs-link-color: #ad5570;
+      --bs-link-hover-color: #94435c;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    h1, h2, h3, .navbar-brand { font-family: 'Playfair Display', Georgia, serif; }
 
-    body {
-      font-family: var(--font-body);
-      background-color: var(--cream);
-      color: var(--text);
-      line-height: 1.6;
+    .btn-primary {
+      --bs-btn-bg: #ad5570; --bs-btn-border-color: #ad5570;
+      --bs-btn-hover-bg: #94435c; --bs-btn-hover-border-color: #94435c;
+      --bs-btn-active-bg: #94435c; --bs-btn-active-border-color: #94435c;
     }
-
-    img {
-      display: block; width: 100%;
+    .btn-warning {
+      --bs-btn-bg: #f2a93b; --bs-btn-border-color: #f2a93b;
+      --bs-btn-hover-bg: #ffbc55; --bs-btn-hover-border-color: #ffbc55;
     }
-
-    a {
-      color: inherit; text-decoration: none;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    a:focus-visible,S
-    button:focus-visible {
-      outline: 3px solid var(--marigold);
-      outline-offset: 3px;
-    }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background-color: var(--cream);
-      border-bottom: 1px solid var(--sand);
-    }
-
-    .header-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 16px;
-      padding-bottom: 16px;
-    }
-
-    .logo {
-      font-family: var(--font-heading);
-      font-size: 30px;
-      font-weight: 700;
-      color: var(--pink-deep);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 32px;
-    }
-
-    .nav-links a {
-      position: relative;
-      font-weight: 500;
-      font-size: 15px;
-      padding: 4px 0;
-    }
-
- 
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 0;
-      height: 2px;
-      background-color: var(--pink-deep);
-      transition: width 0.3s;
-    }
-
-    .nav-links a:hover::after {
-      width: 100%;
-    }
-
-    .cart {
-      background-color: var(--pink-deep);
-      color: var(--white);
-      font-size: 14px;
-      font-weight: 500;
-      padding: 10px 22px;
-      border-radius: 30px;
-      transition: background-color 0.3s;
-    }
-
-    .cart:hover {
-      background-color: var(--pink-dark);
+    .btn-outline-primary {
+      --bs-btn-color: #ad5570; --bs-btn-border-color: #ad5570;
+      --bs-btn-hover-bg: #ad5570; --bs-btn-hover-border-color: #ad5570;
+      --bs-btn-active-bg: #ad5570; --bs-btn-active-border-color: #ad5570;
     }
 
 
     .hero {
-      display: flex;
-      align-items: center;
       min-height: 460px;
-      margin-top: 32px;
-      padding: 64px;
       background:
-        linear-gradient(90deg, rgba(251, 227, 234, 0.96) 0%, rgba(251, 227, 234, 0.85) 45%, rgba(251, 227, 234, 0) 100%),
+        linear-gradient(90deg, rgba(251,227,234,.96) 0%, rgba(251,227,234,.85) 45%, rgba(251,227,234,0) 100%),
         url('images/gifts.jpg') center / cover no-repeat;
-      color: var(--text);
-      border-radius: 28px;
-      box-shadow: var(--shadow-big);
     }
-
-    .hero-text {
-      max-width: 540px;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      background-color: var(--white);
-      color: var(--pink-deep);
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      padding: 6px 16px;
-      border-radius: 30px;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 {
-      font-family: var(--font-heading);
-      font-size: 58px;
-      line-height: 1.1;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 span {
-      color: var(--pink-deep);
-      font-style: italic;
-    }
-
-    .hero p {
-      font-size: 18px;
-      max-width: 460px;
-      margin-bottom: 32px;
-      color: var(--text);
-    }
-
-
-    .btn {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-size: 15px;
-      font-weight: 600;
-      padding: 14px 30px;
-      border-radius: 30px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
-    }
-
-    .btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
-    }
-
-    .btn-primary {
-      background-color: var(--marigold);
-      color: var(--text);
-      margin-right: 10px;
-    }
-
-    .btn-primary:hover {
-      background-color: #ffbc55;
-    }
-
-    .btn-outline {
-      background-color: transparent;
-      color: var(--pink-deep);
-      border-color: var(--pink-deep);
-    }
-
-    .btn-outline:hover {
-      background-color: var(--pink-deep);
-      color: var(--white);
-    }
-
-
-    .section {
-      padding-top: 72px;
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 32px;
-    }
-
-    .section-head h2 {
-      position: relative;
-      font-family: var(--font-heading);
-      font-size: 34px;
-      color: var(--pink-deep);
-      padding-bottom: 12px;
-    }
-
-    .section-head h2::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 60px;
-      height: 4px;
-      border-radius: 4px;
-      background-color: var(--marigold);
-    }
-
-    .view-all {
-      font-weight: 600;
-      color: var(--pink-deep);
-    }
-
-    .view-all:hover {
-      text-decoration: underline;
-    }
-
-
-    .occasions {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 20px;
-    }
-
-    .occasion {
-      padding: 32px 12px;
-      text-align: center;
-      font-weight: 600;
-      border-radius: var(--radius);
-      cursor: pointer;
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-
-    .occasion .icon {
-      display: block;
-      font-size: 34px;
-      margin-bottom: 8px;
-    }
-
-    .occasion:hover {
-      transform: translateY(-8px);
-      box-shadow: var(--shadow);
-    }
-
-
-    .birthday    { background-color: #fde2e4; }
-    .anniversary { background-color: #ffeccc; }
-    .graduation  { background-color: #fad2e1; }
-    .valentines  { background-color: #f8c8d4; }
-    .thankyou    { background-color: #fbe5c8; }
-
-
-    .gifts {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-    }
-
-    .gift {
-      background-color: var(--white);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-
-    .gift:hover {
-      transform: translateY(-10px);
-      box-shadow: var(--shadow-big);
-    }
-
-    .gift img {
-      height: 210px;
-      object-fit: cover;
-      transition: transform 0.4s;
-    }
-
-    .gift:hover img {
-      transform: scale(1.06);
-    }
-
-    .gift-photo {
-      overflow: hidden;
-    }
-
-    .gift-info {
-      padding: 20px;
-      text-align: center;
-    }
-
-    .gift-info h3 {
-      font-family: var(--font-heading);
-      font-size: 21px;
-      margin-bottom: 4px;
-    }
-
-    .price {
-      font-weight: 600;
-      color: var(--pink-deep);
-      margin-bottom: 16px;
-    }
-
-    .gift-info button {
-      width: 100%;
-      font-family: var(--font-body);
-      font-weight: 600;
-      background-color: var(--pink-deep);
-      color: var(--white);
-      border: none;
-      padding: 12px;
-      border-radius: 30px;
-      cursor: pointer;
-      transition: background-color 0.3s;
-    }
-
-    .gift-info button:hover {
-      background-color: var(--pink-dark);
-    }
-
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-      padding: 40px;
-      background-color: var(--sand);
-      border-radius: 24px;
-    }
-
-    .step {
-      text-align: center;
-    }
-
-    .step-number {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 52px;
-      height: 52px;
-      margin: 0 auto 14px;
-      font-family: var(--font-heading);
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--white);
-      background-color: var(--pink-deep);
-      border-radius: 50%;
-    }
-
-    .step h3 {
-      font-size: 17px;
-      margin-bottom: 4px;
-    }
-
-    .step p {
-      font-size: 14px;
-      color: var(--text-soft);
-    }
-
-    .site-footer {
-      margin-top: 80px;
-      padding: 32px 0;
-      background-color: var(--text);
-      color: var(--sand);
-      text-align: center;
-      font-size: 14px;
-    }
-
-    .site-footer .logo {
-      display: block;
-      margin-bottom: 6px;
-      color: var(--marigold);
-    }
-
-    @media (max-width: 900px) {
-      .header-inner {
-        flex-direction: column;
-        gap: 12px;
-      }
-
-      .nav-links {
-        gap: 20px;
-      }
-
+    @media (max-width: 991.98px) {
       .hero {
-        min-height: 400px;
-        padding: 36px 28px;
         background:
-          linear-gradient(rgba(251, 227, 234, 0.88), rgba(251, 227, 234, 0.88)),
+          linear-gradient(rgba(251,227,234,.88), rgba(251,227,234,.88)),
           url('images/gifts.jpg') center / cover no-repeat;
       }
-
-      .hero h1 {
-        font-size: 42px;
-      }
-
-      .occasions,
-      .gifts,
-      .steps {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 560px) {
-      .nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-
-      .hero h1 {
-        font-size: 34px;
-      }
-
-      .btn {
-        margin-bottom: 10px;
-      }
-
-      .occasions,
-      .gifts,
-      .steps {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        transition: none !important;
-      }
-    }
-
-
-    .grid-12 {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 24px;
-    }
-
-    .col-3  { grid-column: span 3; }
-    .col-4  { grid-column: span 4; }
-    .col-6  { grid-column: span 6; }
-    .col-8  { grid-column: span 8; }
-
-    .box {
-      padding: 28px;
-      background-color: var(--white);
-      border: 1px solid var(--pink);
-    }
-
-    .box-pink {
-      background-color: var(--pink-soft);
-    }
-
-    .box h3 {
-      font-family: var(--font-heading);
-      font-size: 21px;
-      color: var(--pink-deep);
-      margin-bottom: 8px;
-    }
-
-    .box p {
-      font-size: 15px;
-      color: var(--text-soft);
-    }
-
-    .box .icon {
-      display: block;
-      font-size: 34px;
-      margin-bottom: 8px;
-    }
-
-    .box-center {
-      text-align: center;
-    }
-
-    @media (max-width: 900px) {
-      .col-3 { grid-column: span 6; }
-      .col-4,
-      .col-6,
-      .col-8 { grid-column: span 12; }
-    }
-
-    @media (max-width: 560px) {
-      .col-3 { grid-column: span 12; }
     }
   </style>
 </head>
 
 <body>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="logo">Sajilo Gift</div>
+  <nav class="navbar navbar-expand-md sticky-top bg-body border-bottom py-3">
+    <div class="container">
+      <a class="navbar-brand fs-2 fw-bold text-primary" href="#">Sajilo Gift</a>
 
-      <nav class="nav-links">
-        <a href="#occasions">Occasions</a>
-        <a href="#collection">Collection</a>
-        <a href="#how-it-works">Build a box</a>
-        <a href="#">Track order</a>
-      </nav>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+              data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-      <a href="#" class="cart">Cart - 2</a>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto gap-md-4 text-center">
+          <li class="nav-item"><a class="nav-link fw-medium" href="#occasions">Occasions</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium" href="#collection">Collection</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium" href="#how-it-works">Build a box</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium" href="#">Track order</a></li>
+        </ul>
+        <div class="text-center">
+          <a href="#" class="btn btn-primary btn-sm rounded-pill px-4 py-2 mt-2 mt-md-0">Cart - 2</a>
+        </div>
+      </div>
     </div>
-  </header>
+  </nav>
 
   <main class="container">
 
-    <section class="hero">
-      <div class="hero-text">
-        <span class="hero-tag">PERSONALIZED GIFT BOXES</span>
-        <h1>Gifts that feel like <span>them.</span></h1>
-        <p>Pick items, set a budget, write a note. We pack it, and deliver it on the day.</p>
-        <a href="#how-it-works" class="btn btn-primary">Build your box</a>
-        <a href="#occasions" class="btn btn-outline">Shop by occasion</a>
+    <!-- Hero -->
+    <section class="hero d-flex align-items-center rounded-5 shadow-lg mt-4 p-4 p-lg-5">
+      <div class="col-lg-7 col-xl-6">
+        <span class="badge rounded-pill bg-white text-primary fw-semibold px-3 py-2 mb-3">PERSONALIZED GIFT BOXES</span>
+        <h1 class="display-3 fw-bold lh-1 mb-3">Gifts that feel like <span class="text-primary fst-italic">them.</span></h1>
+        <p class="fs-5 mb-4">Pick items, set a budget, write a note. We pack it, and deliver it on the day.</p>
+        <a href="#how-it-works" class="btn btn-warning rounded-pill fw-semibold px-4 py-3 me-1 mb-2">Build your box</a>
+        <a href="#occasions" class="btn btn-outline-primary rounded-pill fw-semibold px-4 py-3 mb-2">Shop by occasion</a>
       </div>
     </section>
 
-    <section class="section" id="occasions">
-      <div class="section-head">
-        <h2>Shop by occasion</h2>
-        <a href="#" class="view-all">View all</a>
+    <!-- Occasions -->
+    <section class="pt-5 mt-4" id="occasions">
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <h2 class="d-inline-block text-primary fw-bold pb-2 border-bottom border-warning border-4">Shop by occasion</h2>
+        <a href="#" class="fw-semibold">View all</a>
       </div>
 
-      <div class="occasions">
-        <div class="occasion birthday"><span class="icon">🎂</span>Birthday</div>
-        <div class="occasion anniversary"><span class="icon">💞</span>Anniversary</div>
-        <div class="occasion graduation"><span class="icon">🎓</span>Graduation</div>
-        <div class="occasion valentines"><span class="icon">🌹</span>Valentine's</div>
-        <div class="occasion thankyou"><span class="icon">🙏</span>Thank you</div>
-      </div>
-    </section>
-
-    <section class="section" id="collection">
-      <div class="section-head">
-        <h2>Featured gifts</h2>
-      </div>
-
-      <div class="gifts">
-        <article class="gift">
-          <div class="gift-photo">
-            <img src="images/cozyevening.jpg" alt="Cozy evening gift box">
-          </div>
-          <div class="gift-info">
-            <h3>Cozy evening</h3>
-            <p class="price">NPR 1500</p>
-            <button>Add to cart</button>
-          </div>
-        </article>
-
-        <article class="gift">
-          <div class="gift-photo">
-            <img src="images/sweetmoments.jpg" alt="Sweet moments gift box">
-          </div>
-          <div class="gift-info">
-            <h3>Sweet moments</h3>
-            <p class="price">NPR 1200</p>
-            <button>Add to cart</button>
-          </div>
-        </article>
-
-        <article class="gift">
-          <div class="gift-photo">
-            <img src="images/studybuddy.jpg" alt="Study buddy gift box">
-          </div>
-          <div class="gift-info">
-            <h3>Study buddy</h3>
-            <p class="price">NPR 800</p>
-            <button>Add to cart</button>
-          </div>
-        </article>
-
-        <article class="gift">
-          <div class="gift-photo">
-            <img src="images/greenthanks.jpg" alt="Green thanks gift box">
-          </div>
-          <div class="gift-info">
-            <h3>Green thanks</h3>
-            <p class="price">NPR 800</p>
-            <button>Add to cart</button>
-          </div>
-        </article>
+      <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 g-lg-4">
+        <div class="col"><div class="bg-danger-subtle text-center fw-semibold rounded-4 py-4 px-2 h-100"><span class="d-block fs-1 mb-2">🎂</span>Birthday</div></div>
+        <div class="col"><div class="bg-warning-subtle text-center fw-semibold rounded-4 py-4 px-2 h-100"><span class="d-block fs-1 mb-2">💞</span>Anniversary</div></div>
+        <div class="col"><div class="bg-primary-subtle text-center fw-semibold rounded-4 py-4 px-2 h-100"><span class="d-block fs-1 mb-2">🎓</span>Graduation</div></div>
+        <div class="col"><div class="bg-danger-subtle text-center fw-semibold rounded-4 py-4 px-2 h-100"><span class="d-block fs-1 mb-2">🌹</span>Valentine's</div></div>
+        <div class="col"><div class="bg-warning-subtle text-center fw-semibold rounded-4 py-4 px-2 h-100"><span class="d-block fs-1 mb-2">🙏</span>Thank you</div></div>
       </div>
     </section>
 
-    <section class="section" id="how-it-works">
-      <div class="section-head">
-        <h2>How it works</h2>
-      </div>
+    <!-- Featured gifts -->
+    <section class="pt-5 mt-4" id="collection">
+      <h2 class="d-inline-block text-primary fw-bold pb-2 border-bottom border-warning border-4 mb-4">Featured gifts</h2>
 
-      <div class="steps">
-        <div class="step">
-          <div class="step-number">1</div>
-          <h3>Pick items</h3>
-          <p>Choose what they would love.</p>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        <div class="col">
+          <article class="card h-100 border-0 rounded-4 overflow-hidden shadow">
+            <div class="ratio ratio-4x3">
+              <img src="images/cozyevening.jpg" class="card-img-top object-fit-cover" alt="Cozy evening gift box">
+            </div>
+            <div class="card-body text-center p-4">
+              <h3 class="h5 fw-bold mb-1">Cozy evening</h3>
+              <p class="fw-semibold text-primary mb-3">NPR 1500</p>
+              <button class="btn btn-primary rounded-pill fw-semibold w-100">Add to cart</button>
+            </div>
+          </article>
         </div>
-        <div class="step">
-          <div class="step-number">2</div>
-          <h3>Set a budget</h3>
-          <p>Stay within what you want to spend.</p>
+        <div class="col">
+          <article class="card h-100 border-0 rounded-4 overflow-hidden shadow">
+            <div class="ratio ratio-4x3">
+              <img src="images/sweetmoments.jpg" class="card-img-top object-fit-cover" alt="Sweet moments gift box">
+            </div>
+            <div class="card-body text-center p-4">
+              <h3 class="h5 fw-bold mb-1">Sweet moments</h3>
+              <p class="fw-semibold text-primary mb-3">NPR 1200</p>
+              <button class="btn btn-primary rounded-pill fw-semibold w-100">Add to cart</button>
+            </div>
+          </article>
         </div>
-        <div class="step">
-          <div class="step-number">3</div>
-          <h3>Write a note</h3>
-          <p>Add a personal message.</p>
+        <div class="col">
+          <article class="card h-100 border-0 rounded-4 overflow-hidden shadow">
+            <div class="ratio ratio-4x3">
+              <img src="images/studybuddy.jpg" class="card-img-top object-fit-cover" alt="Study buddy gift box">
+            </div>
+            <div class="card-body text-center p-4">
+              <h3 class="h5 fw-bold mb-1">Study buddy</h3>
+              <p class="fw-semibold text-primary mb-3">NPR 800</p>
+              <button class="btn btn-primary rounded-pill fw-semibold w-100">Add to cart</button>
+            </div>
+          </article>
         </div>
-        <div class="step">
-          <div class="step-number">4</div>
-          <h3>We deliver</h3>
-          <p>Packed and delivered on the day.</p>
+        <div class="col">
+          <article class="card h-100 border-0 rounded-4 overflow-hidden shadow">
+            <div class="ratio ratio-4x3">
+              <img src="images/greenthanks.jpg" class="card-img-top object-fit-cover" alt="Green thanks gift box">
+            </div>
+            <div class="card-body text-center p-4">
+              <h3 class="h5 fw-bold mb-1">Green thanks</h3>
+              <p class="fw-semibold text-primary mb-3">NPR 800</p>
+              <button class="btn btn-primary rounded-pill fw-semibold w-100">Add to cart</button>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="why-sajilo">
-      <div class="section-head">
-        <h2>Why Sajilo Gift</h2>
-      </div>
+    <!-- How it works -->
+    <section class="pt-5 mt-4" id="how-it-works">
+      <h2 class="d-inline-block text-primary fw-bold pb-2 border-bottom border-warning border-4 mb-4">How it works</h2>
 
-      <div class="grid-12">
-
-        <div class="box col-8">
-          <h3>Our story</h3>
-          <p>Choosing a gift should not be stressful. Sajilo Gift was made to keep it simple. You pick what the person loves, we pack it with care, and it reaches them on the day that matters.</p>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 bg-light rounded-5 p-3 p-lg-4 mx-0">
+        <div class="col text-center">
+          <div class="ratio ratio-1x1 w-25 mx-auto mb-3 bg-primary text-white rounded-circle fs-4 fw-bold">
+            <div class="d-flex align-items-center justify-content-center">1</div>
+          </div>
+          <h3 class="fs-6 fw-semibold mb-1">Pick items</h3>
+          <p class="small text-secondary mb-0">Choose what they would love.</p>
         </div>
-        <div class="box box-pink col-4">
-          <h3>Delivery</h3>
-          <p>We deliver across Kathmandu Valley on the day you choose.</p>
+        <div class="col text-center">
+          <div class="ratio ratio-1x1 w-25 mx-auto mb-3 bg-primary text-white rounded-circle fs-4 fw-bold">
+            <div class="d-flex align-items-center justify-content-center">2</div>
+          </div>
+          <h3 class="fs-6 fw-semibold mb-1">Set a budget</h3>
+          <p class="small text-secondary mb-0">Stay within what you want to spend.</p>
         </div>
-
-        <div class="box box-center col-3">
-          <h3>Hand-picked</h3>
-          <p>Every item is chosen with care.</p>
+        <div class="col text-center">
+          <div class="ratio ratio-1x1 w-25 mx-auto mb-3 bg-primary text-white rounded-circle fs-4 fw-bold">
+            <div class="d-flex align-items-center justify-content-center">3</div>
+          </div>
+          <h3 class="fs-6 fw-semibold mb-1">Write a note</h3>
+          <p class="small text-secondary mb-0">Add a personal message.</p>
         </div>
-        <div class="box box-center col-3">
-          <h3>Your budget</h3>
-          <p>Gift boxes for every price.</p>
+        <div class="col text-center">
+          <div class="ratio ratio-1x1 w-25 mx-auto mb-3 bg-primary text-white rounded-circle fs-4 fw-bold">
+            <div class="d-flex align-items-center justify-content-center">4</div>
+          </div>
+          <h3 class="fs-6 fw-semibold mb-1">We deliver</h3>
+          <p class="small text-secondary mb-0">Packed and delivered on the day.</p>
         </div>
-        <div class="box box-center col-3">
-          <h3>Personal note</h3>
-          <p>Add your own message to the box.</p>
-        </div>
-        <div class="box box-center col-3">
-          <h3>On time</h3>
-          <p>Delivered on the day you pick.</p>
-        </div>
-
-        <div class="box col-6">
-          <h3>Gift tip</h3>
-          <p>Not sure what to choose? Start with the occasion, then set a budget. The rest becomes much easier.</p>
-        </div>
-        <div class="box box-pink col-6">
-          <h3>Made in Nepal</h3>
-          <p>We love supporting local makers, so many of our items come from Nepali shops and artists.</p>
-        </div>
-
       </div>
     </section>
 
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <span class="logo">Sajilo Gift</span>
+ 
+  <footer class="bg-dark text-light text-center py-4 mt-5">
+    <div class="container small">
+      <a class="navbar-brand d-block fs-2 fw-bold text-warning mb-1" href="#">Sajilo Gift</a>
       &copy; 2026 Sajilo Gift. Made with care in Nepal.
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
